@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cyber Nexus: Dual Key Protocol</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aframe-extras@6.1.1/dist/aframe-extras.min.js"></script>
+  </head>
+  <body>
+  <!-- Decorative emoji border (2D) -->
+  <div id="emoji-border" aria-hidden="true">
+    <img class="border-emoji e1" src="" alt="" />
+    <img class="border-emoji e2" src="" alt="" />
+    <img class="border-emoji e3" src="" alt="" />
+    <img class="border-emoji e4" src="" alt="" />
+    <img class="border-emoji e5" src="" alt="" />
+    <img class="border-emoji e6" src="" alt="" />
+  </div>
+
+  <div id="hud">
+    <div class="hud-title-row">
+      <img id="hud-sector-icon" class="hud-emoji" src="" alt="sector" width="42" height="42" />
+      <div>
+        <p class="hud-brand">🌐 CYBER NEXUS</p>
+        <h1 id="hud-title">Dual Key Protocol</h1>
+      </div>
+    </div>
+    <p id="hud-story">Loading...</p>
+    <div id="keys">
+      <span class="key-off">Math Key</span>
+      &nbsp;|&nbsp;
+      <span class="key-off">Cyber Key</span>
+    </div>
+  </div>
+
+  <div id="scoreBar">
+    <img class="inline-emoji" src="" id="score-star" alt="" width="22" height="22" />
+    Score: 0
+  </div>
+
+  <div id="help">
+    <img class="inline-emoji help-icon" src="" id="help-emoji" alt="" width="18" height="18" />
+    WASD + mouse · Click terminal · Earn 2 keys · Unlock door
+  </div>
+
+  <div id="crosshair"></div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <div id="quiz-panel">
+    <div id="quiz-box">
+      <div class="quiz-header-deco">
+        <img class="quiz-deco" id="quiz-deco-left" src="" alt="" width="32" height="32" />
+        <h2 id="quiz-title">Quiz</h2>
+        <img class="quiz-deco" id="quiz-deco-right" src="" alt="" width="32" height="32" />
+      </div>
+      <p id="quiz-question"></p>
+      <div id="quiz-choices" class="quiz-choices"></div>
+      <p id="quiz-feedback"></p>
+      <button id="quiz-close" type="button">✖ Close</button>
+    </div>
+  </div>
+
+  <div id="win-screen">
+    <div id="win-emoji-parade" class="win-emoji-parade"></div>
+    <img id="win-trophy" class="win-emoji" src="" alt="trophy" width="96" height="96" />
+    <h2>Nexus Restored!</h2>
+    <p class="win-sub">Glitch is defeated — you are a Cyber Hero!</p>
+    <p id="win-score"></p>
+    <p>Real security = smart math + safe online habits.</p>
+    <button id="btn-reset" type="button" class="btn-play-again">Play Again</button>
+  </div>
+
+  <a-scene
+    id="scene"
+    embedded
+    style="width: 100vw; height: 100vh"
+    background="color: #020810"
+    cursor="rayOrigin: mouse"
+  >
+    <a-entity id="world"></a-entity>
+
+    <a-entity
+      id="rig"
+      position="0 0 10"
+      movement-controls="fly: false; speed: 0.12"
+      wasd-controls
+      look-controls
+    >
+      <a-camera position="0 1.6 0">
+        <a-cursor
+          raycaster="objects: .clickable; far: 20"
+          color="#00ffff"
+          fuse="false"
+        ></a-cursor>
+      </a-camera>
+    </a-entity>
+
+    <a-light type="ambient" color="#334455" intensity="0.5"></a-light>
+    <a-light type="directional" position="2 6 3" intensity="0.85" color="#aaccff"></a-light>
+  </a-scene>
+
+  <script src="questions.js"></script>
+  <script src="icons.js"></script>
+  <script src="game.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var names = ["shield", "robot", "sparkles", "key", "virus", "rocket"];
+      document.querySelectorAll("#emoji-border .border-emoji").forEach(function (img, i) {
+        img.src = emojiImageUrl(names[i % names.length]);
+      });
+      var helpEl = document.getElementById("help-emoji");
+      if (helpEl) helpEl.src = emojiImageUrl("gamepad");
+      var qL = document.getElementById("quiz-deco-left");
+      var qR = document.getElementById("quiz-deco-right");
+      if (qL) qL.src = emojiImageUrl("brain");
+      if (qR) qR.src = emojiImageUrl("zap");
+    });
+  </script>
+  </body>
+</html>
